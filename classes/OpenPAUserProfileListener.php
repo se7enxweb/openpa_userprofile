@@ -60,7 +60,9 @@ class OpenPAUserProfileListener
             /** @var eZContentObject $object */
             $object = eZUser::currentUser()->attribute('contentobject');
 
-            if ($object instanceof eZContentObject) {
+            if (empty(eZUser::currentUser()->attribute('email')) || eZUser::currentUser()->attribute('email') == 'nospam@ez.no'){
+                $preferenceValue = self::PROFILE_PREFERENCE_VALUE_KO;
+            }elseif ($object instanceof eZContentObject) {
                 $class = $object->attribute('content_class');
                 if ($class instanceof eZContentClass) {
                     $userProfileParameters = OCClassExtraParametersManager::instance($class)->getHandler('user_profile');
